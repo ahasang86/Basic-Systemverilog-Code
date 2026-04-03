@@ -1,0 +1,47 @@
+//======================================================
+// Testbench for 2-to-4 Decoder
+//======================================================
+// This testbench tests all select values with enable=1,
+// then tests behavior when enable=0.
+//======================================================
+
+module tb;
+
+    logic en;
+    logic [1:0] sel;
+    logic [3:0] y;
+
+    // Instantiate DUT
+    decoder2to4 dut(
+        .en(en),
+        .sel(sel),
+        .y(y)
+    );
+
+    initial begin
+        $display("en sel | y");
+        $display("---------------");
+
+        // Enable ON
+        en = 1;
+
+        sel = 2'b00; #5;
+        $display("%0d  %b | %b", en, sel, y);
+
+        sel = 2'b01; #5;
+        $display("%0d  %b | %b", en, sel, y);
+
+        sel = 2'b10; #5;
+        $display("%0d  %b | %b", en, sel, y);
+
+        sel = 2'b11; #5;
+        $display("%0d  %b | %b", en, sel, y);
+
+        // Enable OFF
+        en = 0; sel = 2'b10; #5;
+        $display("%0d  %b | %b", en, sel, y);
+
+        $finish;
+    end
+
+endmodule

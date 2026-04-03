@@ -1,0 +1,44 @@
+//======================================================
+// Testbench for 4-to-1 Multiplexer
+//======================================================
+// This testbench applies all possible select values and
+// prints the selected output.
+//======================================================
+
+module tb;
+
+    logic d0, d1, d2, d3;
+    logic [1:0] sel;
+    logic y;
+
+    // Instantiate DUT
+    mux4to1 dut(
+        .d0(d0), .d1(d1), .d2(d2), .d3(d3),
+        .sel(sel),
+        .y(y)
+    );
+
+    initial begin
+        $display("sel | d0 d1 d2 d3 | y");
+        $display("------------------------");
+
+        // Set input values
+        d0 = 0; d1 = 1; d2 = 0; d3 = 1;
+
+        // Test all select combinations
+        sel = 2'b00; #5;
+        $display("%b  |  %0d  %0d  %0d  %0d | %0d", sel, d0,d1,d2,d3,y);
+
+        sel = 2'b01; #5;
+        $display("%b  |  %0d  %0d  %0d  %0d | %0d", sel, d0,d1,d2,d3,y);
+
+        sel = 2'b10; #5;
+        $display("%b  |  %0d  %0d  %0d  %0d | %0d", sel, d0,d1,d2,d3,y);
+
+        sel = 2'b11; #5;
+        $display("%b  |  %0d  %0d  %0d  %0d | %0d", sel, d0,d1,d2,d3,y);
+
+        $finish;
+    end
+
+endmodule

@@ -1,0 +1,51 @@
+// Code your testbench here
+// or browse Examples
+//======================================================
+// testbench.sv — Testbench for Half Adder
+//======================================================
+
+module testbench;
+  //testbench signal
+  
+  logic a;
+  logic b;
+  logic sum;
+  logic carry;
+  
+  //Initialize the dut(device under test)
+  
+  half_adder dut(
+    .a(a),
+    .b(b),
+    .sum(sum),
+    .carry(carry)
+  );
+  
+  //dump signal to wave from
+  initial begin
+  $dumpfile("dump.vcd");
+  $dumpvars(1);
+  end
+  //Apply test vector
+  initial begin
+    $display("Time|a b| sum carry");
+    $display("-----------------------");
+    //Test case 1:0+0
+    a=0;b=0;
+    #5
+    $display("%4t|%d %d|%d %d",$time,a,b,sum,carry);
+    //Test case 2:0+1
+    a=0;b=1;
+    #5
+    $display("%4t|%d %d|%d %d",$time,a,b,sum,carry);
+    //Test case 3:1+0
+    a=1;b=0;
+    #5
+    $display("%4t|%d %d|%d %d",$time,a,b,sum,carry);
+    //Test case 4:1+1
+    a=1;b=1;
+    #5
+    $display("%4t|%d %d|%d %d",$time,a,b,sum,carry);
+    $finish;
+  end
+endmodule  

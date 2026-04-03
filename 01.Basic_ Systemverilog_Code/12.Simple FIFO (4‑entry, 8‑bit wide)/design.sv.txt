@@ -1,0 +1,67 @@
+//======================================================
+// Simple 4-entry FIFO (First-In First-Out)
+//======================================================
+// Features:
+//   - 4 entries
+//   - 8-bit data width
+//   - write pointer (wptr)
+//   - read pointer (rptr)
+//   - full and empty flags
+//   - push/pop interface
+//======================================================
+
+module simple_fifo (
+    input  logic       clk,
+    input  logic       reset,
+
+    input  logic       push,       // write request
+    input  logic       pop,        // read request
+    input  logic [7:0] din,        // data input
+
+    output logic [7:0] dout,       // data output
+    output logic       full,
+    output logic       empty
+);
+
+    // FIFO depth
+    localparam int DEPTH = 4;
+
+    // FIFO memory (array of 4 entries)
+    logic [7:0] mem [0:DEPTH-1];
+
+    // Read and write pointers
+    logic [1:0] wptr, rptr;
+
+    //==================================================
+    // Full/Empty Logic
+    //==================================================
+    assign empty = (wptr == rptr);
+    assign full  = ((wptr + 1) % DEPTH) == rptr;
+
+    //==================================================
+    // Write Logic
+    //==================================================
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            wptr <= 0;
+        end else if (push && !full) begin
+            mem[wptr] <= din;
+            wptr <= (wptr + 1) % DEPTH;
+        end
+    end
+
+    //==================================================
+    // Read Logic
+    //==================================================
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            rptr <= 0;
+            dout <= 0;
+        end else if (pop && !empty) begin
+            dout <= mem[rptr];
+            rptr <= (rptr + 1) % DEPTH;
+        end
+    end
+
+endmodule
+

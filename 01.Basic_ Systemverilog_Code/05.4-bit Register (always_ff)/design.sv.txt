@@ -1,0 +1,24 @@
+//======================================================
+// 4-bit Register with Synchronous Reset
+//======================================================
+// This register stores a 4-bit value on every rising
+// edge of the clock. If reset is high, the register
+// clears to 0.
+//======================================================
+
+module reg4 (
+    input  logic       clk,     // clock
+    input  logic       reset,   // synchronous reset
+    input  logic [3:0] d,       // data input
+    output logic [3:0] q        // data output
+);
+
+    // Sequential logic using always_ff
+    always_ff @(posedge clk) begin
+        if (reset)
+            q <= 4'b0000;       // clear register
+        else
+            q <= d;             // store input
+    end
+
+endmodule

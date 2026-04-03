@@ -1,0 +1,72 @@
+//======================================================
+// Testbench for Simple FIFO
+//======================================================
+// This testbench performs:
+//   - reset
+//   - push 4 values
+//   - pop 4 values
+//   - checks full/empty behavior
+//======================================================
+
+module tb;
+
+    logic clk;
+    logic reset;
+    logic push, pop;
+    logic [7:0] din;
+    logic [7:0] dout;
+    logic full, empty;
+
+    // Instantiate DUT
+    simple_fifo dut(
+        .clk(clk),
+        .reset(reset),
+        .push(push),
+        .pop(pop),
+        .din(din),
+        .dout(dout),
+        .full(full),
+        .empty(empty)
+    );
+
+    // Clock generation
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    // Test sequence
+    initial begin
+        $display("Time | push pop din | dout full empty");
+        $display("--------------------------------------");
+
+        // Reset
+        reset = 1; push = 0; pop = 0; din = 0;
+        #12 reset = 0;
+
+        // Push 4 values
+        repeat (4) begin
+            @(posedge clk);
+            push = 1; pop = 0;
+            din = $urandom_range(0,255);
+            $display("%4t |  %0d    %0d   %3d |  %3d   %0d     %0d",
+                     $time, push, pop, din, dout, full, empty);
+        end
+
+        // Stop pushing
+        push = 0;
+
+        // Pop 4 values
+        repeat (4) begin
+            @(posedge clk);
+            pop = 1;
+            $display("%4t |  %0d    %0d   %3d |  %3d   %0d     %0d",
+                     $time, push, pop, din, dout, full, empty);
+        end
+
+        pop = 0;
+
+        $finish;
+    end
+
+endmodule

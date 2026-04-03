@@ -1,0 +1,52 @@
+//======================================================
+// Moore FSM: Sequence Detector for "101"
+//======================================================
+// Output 'dout' becomes 1 ONLY when the sequence 101
+// has been detected. This is a Moore machine, so the
+// output depends ONLY on the current state.
+//======================================================
+
+module seq_detector_101 (
+    input  logic clk,
+    input  logic reset,
+    input  logic din,
+    output logic dout
+);
+
+    // Define states using enum (clean & readable)
+    typedef enum logic [1:0] {
+        IDLE,   // waiting for '1'
+        S1,     // saw '1'
+        S10     // saw '10'
+    } state_t;
+
+    state_t current_state, next_state;
+
+    //==================================================
+    // State Register (sequential logic)
+    //==================================================
+    always_ff @(posedge clk) begin
+        if (reset)
+            current_state <= IDLE;
+        else
+            current_state <= next_state;
+    end
+
+    //==================================================
+    // Next-State Logic (combinational)
+    //==================================================
+    always_comb begin
+        case (current_state)
+            IDLE:  next_state = (din == 1) ? S1  : IDLE;
+            S1:    next_state = (din == 0) ? S10 : S1;
+            S10:   next_state = (din == 1) ? S1  : IDLE;
+            default: next_state = IDLE;
+        endcase
+    end
+
+    //==================================================
+    // Output Logic (Moore: depends only on state)
+    //==================================================
+    assign dout = (current_state == S10 && din == 1);
+
+endmodule

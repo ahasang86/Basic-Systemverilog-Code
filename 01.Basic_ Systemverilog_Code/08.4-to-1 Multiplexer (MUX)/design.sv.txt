@@ -1,0 +1,29 @@
+//======================================================
+// 4-to-1 Multiplexer (MUX)
+//======================================================
+// Selects one of four 1-bit inputs based on a 2-bit
+// select signal 'sel'.
+// sel = 00 -> y = d0
+// sel = 01 -> y = d1
+// sel = 10 -> y = d2
+// sel = 11 -> y = d3
+//======================================================
+
+module mux4to1 (
+    input  logic d0, d1, d2, d3,   // data inputs
+    input  logic [1:0] sel,        // select signal
+    output logic y                 // output
+);
+
+    // Method 1: Using conditional operator (ternary)
+    always_comb begin
+        case (sel)
+            2'b00: y = d0;
+            2'b01: y = d1;
+            2'b10: y = d2;
+            2'b11: y = d3;
+            default: y = 1'b0;
+        endcase
+    end
+
+endmodule

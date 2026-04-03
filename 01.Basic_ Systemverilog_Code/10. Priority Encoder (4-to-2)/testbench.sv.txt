@@ -1,0 +1,48 @@
+//======================================================
+// Testbench for 4-to-2 Priority Encoder
+//======================================================
+// This testbench applies different request patterns and
+// prints the encoded output and valid flag.
+//======================================================
+
+module tb;
+
+    logic [3:0] req;
+    logic [1:0] code;
+    logic valid;
+
+    // Instantiate DUT
+    priority_encoder4 dut(
+        .req(req),
+        .code(code),
+        .valid(valid)
+    );
+
+    initial begin
+        $display(" req  | code valid");
+        $display("-------------------");
+
+        req = 4'b0001; #5;
+        $display("%b |  %b     %0d", req, code, valid);
+
+        req = 4'b0010; #5;
+        $display("%b |  %b     %0d", req, code, valid);
+
+        req = 4'b0100; #5;
+        $display("%b |  %b     %0d", req, code, valid);
+
+        req = 4'b1000; #5;
+        $display("%b |  %b     %0d", req, code, valid);
+
+        // Multiple requests (priority should choose highest)
+        req = 4'b1011; #5;
+        $display("%b |  %b     %0d", req, code, valid);
+
+        // No request
+        req = 4'b0000; #5;
+        $display("%b |  %b     %0d", req, code, valid);
+
+        $finish;
+    end
+
+endmodule

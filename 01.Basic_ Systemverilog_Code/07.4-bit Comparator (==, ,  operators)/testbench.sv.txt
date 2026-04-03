@@ -1,0 +1,51 @@
+//======================================================
+// Testbench for 4-bit Comparator
+//======================================================
+// This testbench applies several test vectors to verify
+// the comparator outputs for different input values.
+//======================================================
+
+module tb;
+
+    logic [3:0] a, b;
+    logic a_gt_b, a_lt_b, a_eq_b;
+
+    // Instantiate DUT
+    comparator4 dut(
+        .a(a),
+        .b(b),
+        .a_gt_b(a_gt_b),
+        .a_lt_b(a_lt_b),
+        .a_eq_b(a_eq_b)
+    );
+
+    initial begin
+        $display("   a      b   |  >   <   =");
+        $display("--------------------------------");
+
+        // Test 1
+        a = 4'b0101; b = 4'b0011; #5;
+        $display("%b  %b |  %0d   %0d   %0d", a,b,a_gt_b,a_lt_b,a_eq_b);
+
+        // Test 2
+        a = 4'b0010; b = 4'b1000; #5;
+        $display("%b  %b |  %0d   %0d   %0d", a,b,a_gt_b,a_lt_b,a_eq_b);
+
+        // Test 3
+        a = 4'b1111; b = 4'b1111; #5;
+        $display("%b  %b |  %0d   %0d   %0d", a,b,a_gt_b,a_lt_b,a_eq_b);
+
+        // Test 4
+        a = 4'b0000; b = 4'b0001; #5;
+        $display("%b  %b |  %0d   %0d   %0d", a,b,a_gt_b,a_lt_b,a_eq_b);
+
+        // Test 5 (random)
+        a = $urandom_range(0,15);
+        b = $urandom_range(0,15);
+        #5;
+        $display("%b  %b |  %0d   %0d   %0d", a,b,a_gt_b,a_lt_b,a_eq_b);
+
+        $finish;
+    end
+
+endmodule

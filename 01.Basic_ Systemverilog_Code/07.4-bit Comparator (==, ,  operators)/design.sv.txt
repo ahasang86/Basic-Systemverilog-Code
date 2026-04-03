@@ -1,0 +1,25 @@
+//======================================================
+// 4-bit Comparator
+//======================================================
+// This module compares two 4-bit numbers (a and b) and
+// outputs three signals:
+//   - a_gt_b : a > b
+//   - a_lt_b : a < b
+//   - a_eq_b : a == b
+//======================================================
+
+module comparator4 (
+    input  logic [3:0] a,   // first number
+    input  logic [3:0] b,   // second number
+    output logic       a_gt_b, // a greater than b
+    output logic       a_lt_b, // a less than b
+    output logic       a_eq_b  // a equal to b
+);
+
+    // Combinational comparison logic
+    assign a_gt_b = (a > b);
+    assign a_lt_b = (a < b);
+    assign a_eq_b = (a == b);
+
+endmodule
+
